@@ -62,9 +62,10 @@ Every non-key column depends on the primary key, the whole key, and nothing but 
 - **[Postgres Performance Rules](references/postgres_performance_rules.md)**: Query and indexing priorities.
 - **[Migration Safety](references/migration_safety.md)**: Zero-downtime migration guide.
 - **[Schema Validation](references/schema_validation_protocol.md)**: Integrity checklist.
+- **[Distributed Systems](references/distributed_systems.md)**: CAP, idempotency, outbox/sagas, back-pressure, error budgets, reversibility, FMEA.
 
 ## Operating Standard
 
-Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (log durable learnings to `.resonance/learnings.jsonl`).
+Apply the Resonance operating standard from AGENTS.md (always loaded): the builder Voice and its banned-word list (no AI slop, no em dashes), Recommendation-First decisions (models recommend, the user decides), the Completion protocol (end with DONE / DONE_WITH_CONCERNS / BLOCKED / NEEDS_CONTEXT, backed by evidence, escalate after 3 failed tries), and the Ratchet (record durable learnings in the project memory, `.resonance/02_memory.md`, which loads at session start).
 
 > **Model note (Claude):** Strong native reasoning. Do not narrate "let me think step by step" or pad with chain-of-thought; think, then act. Prefer the dedicated file and search tools over shell. State assumptions briefly, then proceed.

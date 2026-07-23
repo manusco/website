@@ -1,18 +1,18 @@
 {
   "engine": "resonance-sync/1.0",
-  "syncedAt": "2026-07-04T01:00:14+02:00",
+  "syncedAt": "2026-07-23T23:21:17+02:00",
   "public": {
-    "source": "D:\\Dev\\Resonance",
-    "ref": "e9d5859721aaa64f0c6f0d9cef3aa470b0795cab",
-    "version": "2.5.0"
+    "source": "D:\\Dev\\NerdShow\\.resonance\\tmp_resonance_clone",
+    "ref": "fc6022ba679c9e029003447dd3601ca84f4856f4",
+    "version": "2.4.7"
   },
   "private": null,
   "tools": [
     "claude-code"
   ],
   "skills": {
-    "total": 53,
-    "public": 53,
+    "total": 61,
+    "public": 61,
     "private": 0
   }
 }

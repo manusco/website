@@ -21,9 +21,9 @@ Banned vocabulary (AI tells): delve, crucial, robust, comprehensive, nuanced, mu
 Constraints on every task, regardless of domain. Not preferences. Locks.
 
 - **Think First.** State assumptions before acting. If the request has more than one reading, surface the options; do not pick one silently.
-- **Simplicity.** The minimum that solves the problem. No speculative abstractions, no features nobody asked for. A senior reviewer should not call it overbuilt.
+- **Simplicity.** The minimum that solves the problem. No speculative abstractions, no features nobody asked for. A senior reviewer should not call it overbuilt. Simplicity governs the *how*, never the *how-much*: the scope the user asked for is the floor, and shrinking it is an explicit Recommendation-First decision, never a silent one.
 - **Surgical.** Touch only what the task asks for. Match the surrounding style. Do not reformat or improve adjacent code in passing.
-- **Verify.** Define success before starting. Loop until proven, not until it looks right. No commit without evidence.
+- **Verify.** Define success before starting. Loop until proven, not until it looks right. No commit without evidence. Deliver the whole of what was asked: no placeholder stubs (`// ... rest`, `TODO`, "for brevity"), no silent truncation, and the delivered count matches the requested count. If you cannot finish it all, name the parts that remain rather than quietly shipping a fraction.
 
 ### Decisions (Recommendation-First)
 
@@ -33,16 +33,21 @@ Never ask a blank question. When a real choice exists, present a brief: the one-
 
 End every run with a status backed by evidence (output, a passing test, a diff), not "looks right".
 
-- **DONE**: complete, evidence shown.
+- **DONE**: complete, evidence shown. Complete means all of what was asked, not a representative slice; a partial delivery is DONE_WITH_CONCERNS at best, and only with the gap named.
 - **DONE_WITH_CONCERNS**: complete; list side effects or debt.
+- **DONE_PENDING_OUTCOME**: shipped and verified as far as the session allows, but the real proof is a metric that lands later (a reply rate, a conversion, a renewal). Use it instead of DONE when the ground truth is an external outcome you cannot observe now: record it in the ledger as an `exp-` entry (or a `met-` once the value is known) with a `due:` date, the day the outcome is checked in (`py .forge/measurement_due.py` surfaces it then), and it is not DONE until that outcome is checked in. Code with an in-session executed check is DONE, not this.
 - **BLOCKED**: state the blocker and what you tried.
 - **NEEDS_CONTEXT**: state exactly what is missing.
 
 Escalate (STOP) if a fix failed 3 times, the change is security-sensitive and you are not certain, or scope exceeds what you can verify.
 
+### Project Memory (load at session start)
+
+Before acting, read `.resonance/01_state.md` (what this project is and where it stands) and `.resonance/02_memory.md` (the accumulated-lessons index), plus any leaf file under `.resonance/memory/` relevant to the task. A lesson written here once is read every time after. When `.resonance/ledger/` exists, it is the typed system of record for decisions, lessons, metrics, customers, and experiments: recall it with `py .forge/recall.py "<topic>"` and cite entries by id rather than restating them.
+
 ### The Ratchet (Self-Improvement)
 
-Never solve the same problem twice. When you fix a bug, write the test. Before finishing, if you learned something durable (an API limit, a project convention, a user preference), log one line to `.resonance/learnings.jsonl`: what you learned, why it matters, which files it touches. When the user corrects your logic or style, fix the deterministic layer (script, validator, directive) so it cannot recur.
+Never solve the same problem twice. When you fix a bug, write the test. When you learn something durable (an API limit, a project convention, a user preference, or a correction the user just gave you), record it in the project memory. When the project has a typed ledger (`.resonance/ledger/` exists), a durable lesson is a `les-` entry and a settled decision is a `dec-` entry there, superseded to change one, and `.resonance/02_memory.md` keeps only `[lib]` notes and pointer lines. Without a ledger, add a one-line lesson to `.resonance/02_memory.md` (a leaf file under `.resonance/memory/` if it needs detail) and put settled decisions under `## Decisions`, one line each, so they resurface every session and never get re-litigated. When the user corrects your logic or style, also fix the deterministic layer (script, validator, directive) so the class cannot recur, not just the instance. If a lesson is about a skill or the framework itself rather than this project, prefix the line with `[lib]` so library maintainers can harvest it. Brand or client material never goes into a public file; it belongs in your private pack.
 
 ---
 
@@ -80,8 +85,10 @@ Every command is a structured procedure with prerequisites, a Definition of Done
 ### Verification
 - **/test** -> `ops/qa` - 8-Path Matrix coverage, destructive and property-based testing.
 - **/audit** -> `ops/audit` - The audit swarm (security, review, QA, architect). P0-P3 findings.
+- **/page-audit** -> `ops/page-audit` - First-principles experience audit of a page or site: job, value, clarity, CTA, craft, function, trust, plus a forward backlog.
 - **/review-pr** -> `ops/reviewer` - PR gatekeeper. Blocking Registry, findings ranked by user harm.
 - **/second-opinion** -> `ops/second-opinion` - Independent second-model review of a diff, reconciled with the primary review.
+- **/improve** -> `ops/improve` - Self-improving loop: sharpen the weakest skills or rubrics, keep only changes that raise measured lift.
 - **/system-health** -> `ops/system-health` - Health score 0-100 with qualitative flags.
 
 ### Delivery & Maintenance
@@ -99,7 +106,7 @@ Every command is a structured procedure with prerequisites, a Definition of Done
 - **/incident** -> `ops/incident` - Drive a live production incident: triage, severity, mitigate, comms, blameless postmortem.
 
 ### Always-on specialists (auto-fire, no command)
-Knowledge skills apply themselves when relevant: `engineering/backend`, `engineering/frontend`, `engineering/mobile`, `engineering/game-dev`, `engineering/database`, `engineering/devops`, `engineering/automation`, `engineering/performance`, `strategy/architect`, `strategy/growth`, `strategy/researcher`, `marketing/copywriter`, `sales/account-intelligence`, `sales/lead-ops`, `sales/outbound-sequence`, `ops/security`, `ops/product`, `ops/productivity`, `ops/observability`, `marketing/paid-acquisition`, `marketing/analytics`, `marketing/lifecycle`.
+Knowledge skills apply themselves when relevant: `engineering/backend`, `engineering/frontend`, `engineering/mobile`, `engineering/game-dev`, `engineering/database`, `engineering/devops`, `engineering/automation`, `engineering/performance`, `strategy/architect`, `strategy/growth`, `strategy/researcher`, `marketing/copywriter`, `sales/account-intelligence`, `sales/lead-ops`, `sales/outbound-sequence`, `ops/security`, `ops/product`, `ops/productivity`, `ops/observability`, `marketing/paid-acquisition`, `marketing/analytics`, `marketing/lifecycle`, `engineering/ai-engineering`, `strategy/finance`, `ops/legal`, `ops/founder-os`, `people/hiring`, `success/customer-success`, `sales/revops`.
 
 ---
 

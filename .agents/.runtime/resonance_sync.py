@@ -351,8 +351,18 @@ def _write_runtime(repo: Path) -> None:
     # Force LF on everything under the runtime dir so the vendored shell scripts
     # run on macOS/Linux even when committed from Windows.
     (runtime / ".gitattributes").write_text("* text eol=lf\n", encoding="utf-8", newline="\n")
-    # self-copy the engine
-    shutil.copy2(Path(__file__).resolve(), runtime / "resonance_sync.py")
+    # Vendor the engine. When sync runs the already-vendored engine in place
+    # (repo entrypoint -> .agents/.runtime/resonance_sync.py), the source IS the
+    # destination: copying a file onto itself raises WinError 32 on Windows and
+    # aborted the whole sync before the lock stamp was written. Skip the no-op
+    # self-copy; otherwise write via a temp file + atomic replace so a partial
+    # copy can never corrupt the runtime.
+    src = Path(__file__).resolve()
+    dst = (runtime / "resonance_sync.py").resolve()
+    if src != dst:
+        tmp = dst.with_name(dst.name + ".tmp")
+        shutil.copy2(src, tmp)
+        os.replace(tmp, dst)
     # hook + entrypoint scripts from embedded templates
     (runtime / "hooks" / "resonance-check.sh").write_text(CHECK_SH, encoding="utf-8", newline="\n")
     (runtime / "hooks" / "post-merge").write_text(HOOK_SH, encoding="utf-8", newline="\n")
